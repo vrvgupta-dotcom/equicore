@@ -76,6 +76,13 @@
   .credential-value { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 38px; line-height: 1; color: #1a2a4a; }
   .credential-label { font-family: 'Barlow', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #8a92a3; margin-top: 8px; }
 
+  /* Founder roles: one inline list, not big figures in the numeric strip */
+  .role-list { list-style: none; margin: 0; padding: 0; font-family: 'Barlow', sans-serif; font-size: 15px; line-height: 1.5; color: #3d4657; }
+  .role-list li { display: inline; }
+  .role-list li + li::before { content: "·"; color: #c9a84c; padding: 0 10px; font-weight: 600; }
+  .role-list li { white-space: nowrap; }
+  .role-list strong { font-weight: 600; color: #1a2a4a; }
+
   .field-label {
     display: block;
     font-family: 'Barlow', sans-serif;
@@ -209,10 +216,11 @@
       </div>
 
       <div data-fade class="credential-strip">
-        <div>
-          <div class="credential-value">Founder</div>
-          <div class="credential-label">EquiCore Consulting</div>
-        </div>
+        <ul class="role-list" aria-label="Roles">
+          <li><strong>Founder</strong>, EquiCore Consulting</li>
+          <li><strong>Policy Writer</strong>, AI Governance &amp; Inclusion</li>
+          <li><strong>Author</strong>, AI &amp; India Impact</li>
+        </ul>
         <div>
           <div class="credential-value">20+ Years</div>
           <div class="credential-label">Professional Experience</div>
@@ -225,14 +233,6 @@
           <div class="credential-value">15 Years</div>
           <div class="credential-label">Board Governance, AI &amp; Inclusion</div>
         </div>
-        <div>
-          <div class="credential-value">Policy Writer</div>
-          <div class="credential-label">AI Governance &amp; Inclusion</div>
-        </div>
-        <div>
-          <div class="credential-value">Author</div>
-          <div class="credential-label">AI &amp; India Impact</div>
-        </div>
       </div>
     </div>
   </section>
@@ -243,16 +243,17 @@
       <div data-fade>
         <h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(38px, 6vw, 60px); color: #ffffff; margin: 0 0 22px; line-height: 1.05;">Let's compare notes.</h2>
         <p style="font-family: 'Barlow', sans-serif; font-weight: 300; font-size: clamp(16px, 2vw, 19px); line-height: 1.7; color: rgba(255,255,255,0.72); max-width: 560px; margin: 0 auto 52px;">
-          Whether you're navigating a DEI audit, board-level accountability, or AI governance — I'd welcome a conversation.
+          Whether you're navigating a DEI audit, board-level accountability, or AI governance — we'd welcome a conversation.
         </p>
       </div>
 
-      <div id="contact-thankyou" style="display: none; border: 1px solid rgba(201,168,76,0.5); padding: 56px 32px; text-align: center;">
+      <!-- Shown only after the form is submitted (see script below). -->
+      <div id="contact-thankyou" hidden role="status" style="border: 1px solid rgba(201,168,76,0.5); padding: 56px 32px; text-align: center;">
         <div style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; color: #c9a84c; margin-bottom: 12px;">Thank you.</div>
-        <p style="font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 17px; color: rgba(255,255,255,0.75); margin: 0;">Your email client should now open with your note ready to send. If it doesn't, write to us directly at <a href="mailto:digitalsmartdesk@gmail.com" style="color: #c9a84c;">digitalsmartdesk@gmail.com</a> and Vikas will be in touch shortly.</p>
+        <p style="font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 17px; color: rgba(255,255,255,0.75); margin: 0;">Your email client should now open with your note ready to send. If it doesn't, write to us directly at <a href="mailto:hello@vikasgupta.world" style="color: #c9a84c;">hello@vikasgupta.world</a> and Vikas will be in touch shortly.</p>
       </div>
 
-      <form id="contact-form" data-fade style="text-align: left;">
+      <form id="contact-form" data-fade action="mailto:hello@vikasgupta.world" method="post" enctype="text/plain" style="text-align: left;">
         <div class="form-row">
           <div>
             <label class="field-label">Name</label>
@@ -290,7 +291,7 @@
 (function () {
   document.body.classList.remove('no-js');
 
-  var CONTACT_EMAIL = 'digitalsmartdesk@gmail.com';
+  var CONTACT_EMAIL = 'hello@vikasgupta.world';
   var form = document.getElementById('contact-form');
   var thankyou = document.getElementById('contact-thankyou');
   form.addEventListener('submit', function (e) {
@@ -316,8 +317,9 @@
 
     window.location.href = mailtoUrl;
 
+    form.hidden = true;
     form.style.display = 'none';
-    thankyou.style.display = 'block';
+    thankyou.hidden = false;
   });
 
   var targets = Array.prototype.slice.call(document.querySelectorAll('[data-fade]'));
